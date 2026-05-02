@@ -51,6 +51,17 @@ export default function Quiz({ quizId, initialData }) {
     }
   };
 
+  if (initialData && initialData.length === 0) {
+    return (
+      <div className="card" style={{ textAlign: 'center', padding: '2rem' }}>
+        <h2>Вопросы пока не добавлены!</h2>
+        <p>Этот квиз находится в стадии разработки.</p>
+        <br/>
+        <a href="/" className="btn">На главную</a>
+      </div>
+    );
+  }
+
   if (questions.length === 0) return <div>Подготовка квиза...</div>;
 
   if (isFinished) {
